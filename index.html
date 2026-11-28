@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11101d">
+  <meta name="description" content="Vinumash — a creative portfolio by Vinod Kumar, unfolding as a surreal living book.">
+  <title>VINUMASH — A World Inside a Book</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topline">
+    <a class="wordmark" href="#" id="home-mark" aria-label="Vinumash home">VINUMASH<span>®</span></a>
+    <div class="topline-note">A WORLD INSIDE A BOOK</div>
+    <button class="sound-toggle" id="motion-toggle" type="button" aria-pressed="false">
+      <span class="toggle-dot"></span><span id="motion-label">Motion on</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="home-screen" id="home" aria-labelledby="home-title">
+      <div class="intro-copy">
+        <p class="eyebrow">AN INTERACTIVE PORTFOLIO / 2026</p>
+        <h1 id="home-title">Some worlds<br>don't fit on a screen.</h1>
+        <p class="intro-sub">So I made one that unfolds.</p>
+      </div>
+
+      <div class="book-stage" id="book-stage">
+        <div class="orbit orbit-a" aria-hidden="true"></div>
+        <div class="orbit orbit-b" aria-hidden="true"></div>
+        <div class="book-shadow" aria-hidden="true"></div>
+        <div class="book" id="book" role="group" aria-label="A floating surreal book. Choose one of its pages to explore the portfolio.">
+          <div class="book-spine"></div>
+          <button class="page page-myworld" data-chapter="my-world" aria-label="Open My World"><span>01</span><b>MY<br>WORLD</b><i></i></button>
+          <button class="page page-visual" data-chapter="visual-imagination" aria-label="Open Visual Imagination"><span>02</span><b>VISUAL<br>IMAGINATION</b><i></i></button>
+          <button class="page page-moving" data-chapter="moving-images" aria-label="Open Moving Images"><span>03</span><b>MOVING<br>IMAGES</b><i></i></button>
+          <button class="page page-digital" data-chapter="digital-creations" aria-label="Open Digital Creations"><span>04</span><b>DIGITAL<br>CREATIONS</b><i></i></button>
+          <button class="page page-experiments" data-chapter="experiments" aria-label="Open Experiments"><span>05</span><b>EXPERI-<br>MENTS</b><i></i></button>
+          <button class="page page-words" data-chapter="words-stories" aria-label="Open Words and Stories"><span>06</span><b>WORDS<br>& STORIES</b><i></i></button>
+          <button class="page page-connect" data-chapter="connect" aria-label="Open Connect"><span>07</span><b>CON-<br>NECT</b><i></i></button>
+          <div class="book-cover" aria-hidden="true"><span>V</span><small>VINUMASH<br>CREATIVE WORLDS</small></div>
+        </div>
+        <div class="float-label label-left" aria-hidden="true">DRAG YOUR<br>CURIOSITY</div>
+        <div class="float-label label-right" aria-hidden="true">OPEN A<br>NEW WORLD</div>
+      </div>
+
+      <div class="home-bottom">
+        <span>SEVEN CHAPTERS · ONE CREATIVE MIND</span>
+        <span class="scroll-cue">SELECT A FLOATING PAGE <b>↓</b></span>
+      </div>
+    </section>
+
+    <section class="chapter-view" id="chapter-view" hidden aria-live="polite">
+      <div class="chapter-top">
+        <button class="back-home" id="back-home" type="button"><span>↶</span> BACK TO THE BOOK</button>
+        <span class="chapter-count" id="chapter-count">CHAPTER 01 / 07</span>
+      </div>
+      <div class="chapter-content" id="chapter-content"></div>
+      <div class="chapter-bottom">
+        <button class="chapter-nav" id="previous-chapter" type="button">← PREVIOUS</button>
+        <span class="chapter-hint">THE BOOK IS NEVER CLOSED</span>
+        <button class="chapter-nav" id="next-chapter" type="button">NEXT →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>VINUMASH — VINOD KUMAR</span>
+    <span>DESIGNED TO UNFOLD</span>
+  </footer>
+
+  <template id="template-my-world">
+    <div class="chapter-heading">
+      <p class="eyebrow">CHAPTER 01 / THE PERSON BEHIND THE PAGES</p>
+      <h2>My <em>World.</em></h2>
+      <p class="chapter-lead">A little curiosity can open a very large door.</p>
+    </div>
+    <div class="profile-layout">
+      <div class="portrait-frame"><img src="https://raw.githubusercontent.com/vinodkumaronline/vinod-portfolio/main/Vinodkumar.jpeg" alt="Portrait of Vinod Kumar"></div>
+      <div class="chapter-prose">
+        <p class="large-copy">Hello, I’m <strong>Vinod Kumar</strong> — a creative freelancer exploring the meeting point of design, words, moving images and digital experiences.</p>
+        <p>I work across UI design, content writing, short-form video creation and visual communication. I’m interested in ideas that make people pause, look again and feel something.</p>
+        <p class="small-note">This portfolio is a work in progress. Each chapter is a window into a different part of my creative practice.</p>
+      </div>
+    </div>
+  </template>
+
+  <template id="template-visual-imagination">
+    <div class="chapter-heading">
+      <p class="eyebrow">CHAPTER 02 / VISUAL EXPRESSION</p>
+      <h2>Visual <em>Imagination.</em></h2>
+      <p class="chapter-lead">A collection of graphic and interface experiments from the existing portfolio.</p>
+    </div>
+    <div class="visual-grid">
+      <figure class="visual-card visual-wide"><img src="https://raw.githubusercontent.com/vinodkumaronline/vinod-portfolio/main/DesignRoom1.jpg" alt="Design Room 1"><figcaption><b>Design Room 1</b><span>Workspace concept</span></figcaption></figure>
+      <figure class="visual-card"><img src="https://raw.githubusercontent.com/vinodkumaronline/vinod-portfolio/main/Ecom1.jpg" alt="Ecommerce design 1"><figcaption><b>E-commerce study 01</b><span>Interface design</span></figcaption></figure>
+      <figure class="visual-card"><img src="https://raw.githubusercontent.com/vinodkumaronline/vinod-portfolio/main/Ecom2.jpg" alt="Ecommerce design 2"><figcaption><b>E-commerce study 02</b><span>Interface design</span></figcaption></figure>
+      <figure class="visual-card"><img src="https://raw.githubusercontent.com/vinodkumaronline/vinod-portfolio/main/MobileB0.jpg" alt="Mobile banner design 0"><figcaption><b>Mobile visual 01</b><span>Banner design</span></figcaption></figure>
+      <figure class="visual-card"><img src="https://raw.githubusercontent.com/vinodkumaronline/vinod-portfolio/main/MobileB1.jpg" alt="Mobile banner design 1"><figcaption><b>Mobile visual 02</b><span>Banner design</span></figcaption></figure>
+    </div>
+  </template>
+
+  <template id="template-moving-images">
+    <div class="chapter-heading">
+      <p class="eyebrow">CHAPTER 03 / MOTION & RHYTHM</p>
+      <h2>Moving <em>Images.</em></h2>
+      <p class="chapter-lead">Short-form video work from the original portfolio. Press play to explore.</p>
+    </div>
+    <div class="video-grid">
+      <article class="video-card"><div class="video-wrap"><video controls preload="none" playsinline><source src="https://github.com/vinodkumaronline/vinod-portfolio/raw/main/Fast_slide_1.mp4" type="video/mp4"></video></div><h3>01 — Fast Slide</h3></article>
+      <article class="video-card"><div class="video-wrap"><video controls preload="none" playsinline><source src="https://github.com/vinodkumaronline/vinod-portfolio/raw/main/User_navigate_2.mp4" type="video/mp4"></video></div><h3>02 — User Navigate</h3></article>
+      <article class="video-card"><div class="video-wrap"><video controls preload="none" playsinline><source src="https://github.com/vinodkumaronline/vinod-portfolio/raw/main/Smart_phone_3.mp4" type="video/mp4"></video></div><h3>03 — Smart Phone</h3></article>
+      <article class="video-card"><div class="video-wrap"><video controls preload="none" playsinline><source src="https://github.com/vinodkumaronline/vinod-portfolio/raw/main/Social_media_4.mp4" type="video/mp4"></video></div><h3>04 — Social Media</h3></article>
+    </div>
+  </template>
+
+  <template id="template-digital-creations">
+    <div class="chapter-heading">
+      <p class="eyebrow">CHAPTER 04 / DIGITAL MAKING</p>
+      <h2>Digital <em>Creations.</em></h2>
+      <p class="chapter-lead">Where visual thinking meets useful interaction.</p>
+    </div>
+    <div class="manifesto-panel">
+      <div class="manifesto-symbol" aria-hidden="true">⌘</div>
+      <div><p class="large-copy">I explore user interfaces and mobile software with a simple aim: make technology feel clear, approachable and useful.</p><p>This chapter is reserved for selected UI projects, app concepts and product experiments. More work will be added as projects are ready to be shown.</p></div>
+    </div>
+  </template>
+
+  <template id="template-experiments">
+    <div class="chapter-heading">
+      <p class="eyebrow">CHAPTER 05 / THE UNEXPECTED</p>
+      <h2>Experi<em>ments.</em></h2>
+      <p class="chapter-lead">Not every idea needs to behave like an idea.</p>
+    </div>
+    <div class="experiment-scene">
+      <div class="floating-shape shape-a"></div><div class="floating-shape shape-b"></div><div class="floating-shape shape-c"></div>
+      <p>THE NEXT THING<br>IS NOT HERE YET.</p>
+      <span>SPACE FOR UNUSUAL IDEAS, CREATIVE CODE AND VISUAL TESTS.</span>
+    </div>
+  </template>
+
+  <template id="template-words-stories">
+    <div class="chapter-heading">
+      <p class="eyebrow">CHAPTER 06 / LANGUAGE & MEANING</p>
+      <h2>Words <em>& Stories.</em></h2>
+      <p class="chapter-lead">Words can carry an idea across borders, screens and languages.</p>
+    </div>
+    <div class="words-layout">
+      <div class="giant-letter" aria-hidden="true">Aa</div>
+      <div><p class="large-copy">Writing and translation are part of my creative practice.</p><p>This space will bring together selected writing, content work and translation samples. It is intentionally left open until individual pieces are chosen for display.</p><span class="language-mark">ENGLISH · MALAYALAM</span></div>
+    </div>
+  </template>
+
+  <template id="template-connect">
+    <div class="chapter-heading">
+      <p class="eyebrow">CHAPTER 07 / THE NEXT PAGE</p>
+      <h2>Let's <em>Connect.</em></h2>
+      <p class="chapter-lead">Have an idea that deserves to become something real?</p>
+    </div>
+    <div class="connect-panel">
+      <p class="large-copy">Every collaboration begins with a conversation.</p>
+      <a class="mail-link" href="mailto:vinumash@duck.com">vinumash@duck.com <span>↗</span></a>
+      <p class="small-note">UI design · Visual content · Short videos · Creative concepts</p>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
