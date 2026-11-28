@@ -129,6 +129,7 @@
     }
 
     chapterContent.replaceChildren(template.content.cloneNode(true));
+    watchChapterVideos();
 
     chapterCount.textContent =
       `CHAPTER ${String(active + 1).padStart(2, '0')} / 07`;
