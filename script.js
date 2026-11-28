@@ -10,7 +10,101 @@
   const next = document.getElementById('next-chapter');
   const motionToggle = document.getElementById('motion-toggle');
   const motionLabel = document.getElementById('motion-label');
+  const musicToggle = document.getElementById('music-toggle');
+  const musicLabel = document.getElementById('music-label');
+  const backgroundMusic = document.getElementById('portfolio-music');
 
+  let musicEnabled = true;
+  let musicStarted = false;
+
+  const observedVideos = new WeakSet();
+
+  function updateMusicControl() {
+    musicLabel.textContent = !musicEnabled
+      ? 'Music off'
+      : musicStarted ? 'Music on' : 'Music: tap to start';
+
+    musicToggle.setAttribute('aria-pressed', String(musicEnabled));
+
+    musicToggle.querySelector('.toggle-dot').style.background =
+      musicEnabled ? '#8ef0c7' : '#b7a9c8';
+  }
+
+  function hasPlayingVideo() {
+    return Array.from(chapterContent.querySelectorAll('video'))
+      .some(video => !video.paused && !video.ended);
+  }
+
+  function playBackgroundMusic() {
+    if (!musicEnabled || hasPlayingVideo()) return;
+
+    const attempt = backgroundMusic.play();
+
+    if (attempt && typeof attempt.then === 'function') {
+      attempt.then(() => {
+        musicStarted = true;
+        updateMusicControl();
+
+        if (!musicEnabled || hasPlayingVideo()) {
+          backgroundMusic.pause();
+        }
+      }).catch(() => updateMusicControl());
+    }
+  }
+
+  function syncBackgroundMusic() {
+    if (!musicEnabled || !musicStarted || hasPlayingVideo()) {
+      backgroundMusic.pause();
+      return;
+    }
+
+    if (backgroundMusic.paused) playBackgroundMusic();
+  }
+
+  function watchVideo(video) {
+    if (observedVideos.has(video)) return;
+
+    observedVideos.add(video);
+
+    video.addEventListener('play', () => backgroundMusic.pause());
+    video.addEventListener('playing', () => backgroundMusic.pause());
+    video.addEventListener('pause', syncBackgroundMusic);
+    video.addEventListener('ended', syncBackgroundMusic);
+    video.addEventListener('emptied', syncBackgroundMusic);
+  }
+
+  function watchChapterVideos() {
+    chapterContent.querySelectorAll('video').forEach(watchVideo);
+    syncBackgroundMusic();
+  }
+
+  musicToggle.addEventListener('click', () => {
+    if (musicEnabled && musicStarted) {
+      musicEnabled = false;
+      backgroundMusic.pause();
+      updateMusicControl();
+      return;
+    }
+
+    musicEnabled = true;
+    playBackgroundMusic();
+    updateMusicControl();
+  });
+
+  document.addEventListener('pointerdown', event => {
+    if (event.target.closest('video, #music-toggle')) return;
+    playBackgroundMusic();
+  }, { capture: true });
+
+  document.addEventListener('keydown', event => {
+    if (event.target.closest('video, #music-toggle')) return;
+    playBackgroundMusic();
+  }, { capture: true });
+
+  const videoObserver = new MutationObserver(watchChapterVideos);
+  videoObserver.observe(chapterContent, { childList: true, subtree: true });
+
+  updateMusicControl();
   const chapters = [
     ['my-world', 'My World'],
     ['visual-imagination', 'Visual Imagination'],
