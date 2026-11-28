@@ -200,6 +200,23 @@ body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:n
   .chapter-view {
     padding-inline: 13px;
   }
+   /* Background music and motion controls */
+.topline-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .topline-controls {
+    gap: 6px;
+  }
+
+  .topline-controls .sound-toggle {
+    padding: 8px 9px;
+    font-size: 9px;
+  }
+}
 
   .home-bottom {
     font-size: 7px;
